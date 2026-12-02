@@ -228,10 +228,13 @@ class AttemptService
 
     public function listBestAttempts(int $crosswordId): array
     {
+        $creatorId = Crossword::where('id', $crosswordId)->value('user_id');
+
         $bestAttempts = CrosswordAttempt::query()
             ->with('user:id,username')
             ->where('crossword_id', $crosswordId)
             ->where('status', 'completed')
+            ->when($creatorId, fn ($query) => $query->where('user_id', '!=', $creatorId))
             ->orderBy('elapsed_time', 'asc')
             ->limit(5)
             ->get();
