@@ -75,7 +75,6 @@ class AuthController extends Controller
 
         return response()->json([
             'message' => 'Sikeres bejelentkezés!',
-            'user_id' => $user->id,
             'role' => $user->role,
             'token' => $token,
         ], 200);
