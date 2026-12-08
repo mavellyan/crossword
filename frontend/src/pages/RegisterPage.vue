@@ -1,8 +1,10 @@
 <template>
   <div class="register-page d-flex flex-fill align-items-center justify-content-center w-100">
-    <div v-if="generalError !== null" class="alert alert-danger">{{ generalError }}</div>
     <div class="card shadow p-4 form-width">
       <h1 class="text-center text-uppercase mb-3 title">Regisztráció</h1>
+
+      <div v-if="generalError !== null" class="alert alert-danger text-center">{{ generalError }}</div>
+
       <form @submit.prevent="onSubmit">
 
         <div class="mb-2">
