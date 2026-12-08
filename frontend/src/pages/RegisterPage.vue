@@ -190,12 +190,24 @@ export default {
         this.fieldErrors.password = 'A jelszónak legalább 6 karakter hosszúnak kell lennie!'
       }
 
+      if (this.password.trim().length > 64) {
+        this.fieldErrors.password = 'A jelszó legfeljebb 64 karakter hosszú lehet!'
+      }
+
       if (this.passwordConfirm.trim().length < 6) {
         this.fieldErrors.passwordConfirm = 'A jelszónak legalább 6 karakter hosszúnak kell lennie!'
       }
 
+      if (this.passwordConfirm.trim().length > 64) {
+        this.fieldErrors.passwordConfirm = 'A jelszó legfeljebb 64 karakter hosszú lehet!'
+      }
+
       if (this.username.trim().length < 5) {
         this.fieldErrors.username = 'A felhasználónévnek legalább 5 karakter hosszúnak kell lennie!'
+      }
+
+      if (this.username.trim().length > 30) {
+        this.fieldErrors.username = 'A felhasználónév legfeljebb 30 karakter hosszú lehet!'
       }
 
       if (!this.validateEmail(this.email)) {
@@ -216,6 +228,10 @@ export default {
 
       if (this.email.trim() === '') {
         this.fieldErrors.email = 'Mező kitöltése kötelező'
+      }
+
+      if (this.email.trim().length > 255) {
+        this.fieldErrors.email = 'Az email cím legfeljebb 255 karakter hosszú lehet!'
       }
 
       if (Object.keys(this.fieldErrors).length > 0) {
