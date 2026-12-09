@@ -136,7 +136,7 @@
           />
           <div v-if="hasMainSolution && !isMainSolutionValid" class="text-danger small mt-2">
             <i class="bi bi-exclamation-circle me-1"></i>
-            A főmegoldás csak a magyar ábécé betűit tartalmazhatja, számok, szóköz és egyéb speciális karakterek nélkül.
+            A főmegoldásnak 3-20 karakterből kell állnia, és csak a magyar ábécé betűit tartalmazhatja, számok, szóköz és egyéb speciális karakterek nélkül.
           </div>
         </div>
       </div>
@@ -522,13 +522,13 @@ export default {
       return this.mainSolution.toUpperCase()
     },
     /**
-     * Ellenőrzi, hogy a főmegoldás csak érvényes karaktereket tartalmaz-e.
-     * Érvényesnek számít, ha csak a magyar ábécé betűit tartalmazza, számok, szóköz és egyéb speciális karakterek nélkül.
+     * Ellenőrzi, hogy a főmegoldás érvényes-e.
+     * Érvényesnek számít, ha 3-20 karakterből áll, és csak a magyar ábécé betűit tartalmazza, számok, szóköz és egyéb speciális karakterek nélkül.
      * 
      * @return {boolean} True, ha a főmegoldás érvényes, false egyébként.
      */
     isMainSolutionValid() {
-      return /^[A-ZÁÉÍÓÖŐÚÜŰ]+$/.test(this.normalizeMainSolution)
+      return /^[A-ZÁÉÍÓÖŐÚÜŰ]{3,20}$/.test(this.normalizeMainSolution)
     },
     /**
      * Ellenőrzi, hogy ki van-e töltve a cím.
