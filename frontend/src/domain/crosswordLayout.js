@@ -305,7 +305,7 @@ export function  validateLayout(entries, maximumRows = 20, maximumCols = 20) {
 
   let adjacencyMap = []
 
-  // Létrehozunk egy szomszédsági mátrixot, amely megmutatja, hogy mely entry-k kapcsolódnak egymáshoz
+  // Létrehozunk egy szomszédsági listát, amely megmutatja, hogy mely entry-k kapcsolódnak egymáshoz
   entries.forEach((entry, index) => {
     adjacencyMap[index] = []
   })
@@ -318,10 +318,6 @@ export function  validateLayout(entries, maximumRows = 20, maximumCols = 20) {
   // Ha két elhelyezés metszi egymást, akkor hozzáadjuk az adott index szomszédsági tömbjéhez a másik indexet.
   for (let leftIndex = 0; leftIndex < entries.length; leftIndex++) {
     for (let rightIndex = leftIndex + 1; rightIndex < entries.length; rightIndex++) {
-      if (rightIndex <= leftIndex) {
-        continue
-      }
-
       if (placementsIntersect(entries[leftIndex], entries[rightIndex])) {
         adjacencyMap[leftIndex].push(rightIndex)
         adjacencyMap[rightIndex].push(leftIndex)
