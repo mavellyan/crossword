@@ -547,12 +547,12 @@ export default {
       return this.title.trim().length >= 5 && this.title.trim().length <= 255
     },
     /**
-     * Ellenőrzi, hogy a rejtvény előnézetét meg lehet-e jeleníteni, amihez szükséges, hogy legyen érvényes főmegoldás és cím is.
+     * Ellenőrzi, hogy a rejtvény előnézetét meg lehet-e jeleníteni, amihez szükséges, hogy legyen érvényes főmegoldás.
      * 
      * @returns {boolean} True, ha a rejtvény előnézete megjeleníthető, false egyébként.
      */
     isCrosswordVisible() {
-      return this.hasMainSolution && this.isMainSolutionValid && this.hasTitle && this.isTitleValid
+      return this.hasMainSolution && this.isMainSolutionValid
     },
     /**
      * A főmegoldás karaktereit egy tömbbé alakítja.
