@@ -217,7 +217,6 @@ class AdminController extends Controller
 
     /**
      * Szó törlése
-     * A törlés során a szóhoz tartozó rejtvény próbálkozások is törlődnek, ezért a törlés végleges és nem visszavonható
      * A szó nem törölhető, ha legalább egy rejtvény használja a szót, ebben az esetben a kliensnek 409-es státuszkódot küld vissza a szerver
      */
     public function deleteClue(Clue $clue): JsonResponse
