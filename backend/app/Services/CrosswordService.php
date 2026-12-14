@@ -15,6 +15,7 @@ use Illuminate\Auth\Access\AuthorizationException;
 use Symfony\Component\HttpKernel\Exception\ConflictHttpException;
 use Illuminate\Database\Eloquent\ModelNotFoundException;
 use InvalidArgumentException;
+use App\Models\CrosswordAttempt;
 
 class CrosswordService
 {
@@ -243,25 +244,26 @@ class CrosswordService
                 throw new AuthorizationException('A státusz szűrő csak bejelentkezett felhasználók számára elérhető.');
             }
 
+            $latestAttemptStatus = CrosswordAttempt::query()
+                ->select('status')
+                ->whereColumn('crossword_attempts.crossword_id', 'crosswords.id')
+                ->where('user_id', $userId)
+                ->orderByDesc('id')
+                ->limit(1);
+
             switch ($filters['status']) {
                 case 'status_new':
-                    $query->where(function ($q) use ($userId) {
+                    $query->where(function ($q) use ($userId, $latestAttemptStatus) {
                         $q->whereDoesntHave('attempts', function ($subQuery) use ($userId) {
                             $subQuery->where('user_id', $userId);
-                        })->orWhereHas('attempts', function ($subQuery) use ($userId) {
-                            $subQuery->where('user_id', $userId)->where('status', 'not_started');
-                        });
+                        })->orWhere($latestAttemptStatus, '=', 'not_started');
                     });
                     break;
                 case 'status_in_progress':
-                    $query->whereHas('attempts', function ($q) use ($userId) {
-                        $q->where('user_id', $userId)->where('status', 'in_progress');
-                    });
+                    $query->where($latestAttemptStatus, '=', 'in_progress');
                     break;
                 case 'status_completed':
-                    $query->whereHas('attempts', function ($q) use ($userId) {
-                        $q->where('user_id', $userId)->where('status', 'completed');
-                    });
+                    $query->where($latestAttemptStatus, '=', 'completed');
                     break;
                 default:
                     throw new InvalidArgumentException('Ismeretlen státusz szűrő: ' . $filters['status']); 
