@@ -31,7 +31,7 @@
                 class="badge pill border border-secondary border-2 bg-warning text-dark px-2 hover-effect"
                 :class="{'opacity-50': selectedStatus !== 'status_in_progress'}"
                 @click="setSelectedStatus('status_in_progress')"
-            >
+              >
                 Folyamatban
               </div>
               <div

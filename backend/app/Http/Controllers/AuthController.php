@@ -19,7 +19,7 @@ class AuthController extends Controller
         $validatedData = $request->validate([
             'username' => 'required|string|min:5|max:30|unique:users,username',
             'email' => 'required|email:rfc|max:255|unique:users,email',
-            'password' => 'required|string|min:6|max:64|confirmed',
+            'password' => 'required|string|min:8|max:64|confirmed',
         ], [
             'username.required' => 'A felhasználónév megadása kötelező!',
             'username.min' => 'A felhasználónévnek legalább 5 karakterből kell állnia!',
@@ -32,7 +32,7 @@ class AuthController extends Controller
             'email.unique' => 'Ez az email cím már foglalt!',
 
             'password.required' => 'A jelszó megadása kötelező!',
-            'password.min' => 'A jelszónak legalább 6 karakterből kell állnia!',
+            'password.min' => 'A jelszónak legalább 8 karakterből kell állnia!',
             'password.max' => 'A jelszó legfeljebb 64 karakter hosszú lehet!',
             'password.confirmed' => 'A jelszavak nem egyeznek!',
         ]);

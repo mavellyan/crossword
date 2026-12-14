@@ -186,16 +186,16 @@ export default {
         this.fieldErrors.passwordConfirm = 'A jelszavak nem egyeznek!'
       }
 
-      if (this.password.trim().length < 6) {
-        this.fieldErrors.password = 'A jelszónak legalább 6 karakter hosszúnak kell lennie!'
+      if (this.password.trim().length < 8) {
+        this.fieldErrors.password = 'A jelszónak legalább 8 karakter hosszúnak kell lennie!'
       }
 
       if (this.password.trim().length > 64) {
         this.fieldErrors.password = 'A jelszó legfeljebb 64 karakter hosszú lehet!'
       }
 
-      if (this.passwordConfirm.trim().length < 6) {
-        this.fieldErrors.passwordConfirm = 'A jelszónak legalább 6 karakter hosszúnak kell lennie!'
+      if (this.passwordConfirm.trim().length < 8) {
+        this.fieldErrors.passwordConfirm = 'A jelszónak legalább 8 karakter hosszúnak kell lennie!'
       }
 
       if (this.passwordConfirm.trim().length > 64) {

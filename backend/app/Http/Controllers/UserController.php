@@ -70,7 +70,7 @@ class UserController extends Controller
                 'elapsed_time' => $attempt->elapsed_time,
                 'crossword_title' => $attempt->crossword->title,
                 'crossword_difficulty' => $attempt->crossword->difficulty,
-                'creator_username' => $attempt->crossword?->creator?->username,
+                'creator_username' => $attempt->crossword?->creator?->username ?? 'Rendszer',
             ];
         });
 
