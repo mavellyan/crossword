@@ -245,8 +245,12 @@ class CrosswordService
 
             switch ($filters['status']) {
                 case 'status_new':
-                    $query->whereDoesntHave('attempts', function ($q) use ($userId) {
-                        $q->where('user_id', $userId);
+                    $query->where(function ($q) use ($userId) {
+                        $q->whereDoesntHave('attempts', function ($subQuery) use ($userId) {
+                            $subQuery->where('user_id', $userId);
+                        })->orWhereHas('attempts', function ($subQuery) use ($userId) {
+                            $subQuery->where('user_id', $userId)->where('status', 'not_started');
+                        });
                     });
                     break;
                 case 'status_in_progress':

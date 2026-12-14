@@ -6,7 +6,6 @@ use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Validation\Rule;
 use App\Enums\Direction;
 use App\Enums\Difficulty;
-use App\Models\Crossword;
 use Illuminate\Validation\Validator;
 
 class StoreCrosswordRequest extends FormRequest
@@ -34,7 +33,6 @@ class StoreCrosswordRequest extends FormRequest
             'entries.*.direction' => ['required_with:entries', Rule::enum(Direction::class)],
             'entries.*.start_row' => ['required_with:entries', 'integer', 'min:0', 'max:19'],
             'entries.*.start_col' => ['required_with:entries', 'integer', 'min:0', 'max:19'],
-            //legacy code rész innentől
             'clue_ids' => ['required_without:entries', 'prohibits:entries', 'array', 'min:1'],
             'clue_ids.*' => ['integer', 'distinct', 'exists:clues,id'],
             'topic_ids' => ['nullable', 'array'],
